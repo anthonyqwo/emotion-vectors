@@ -90,3 +90,7 @@ M="--model mlx-community/Qwen3.5-9B-MLX-4bit --out out9b"
 `out/` 和 `out9b/` 裡已經有這次的結果，`stories` 和 `steer` 會跳過已完成的部分。想從頭重跑，請加 `--out 新資料夾`。
 
 完整的實驗計劃、判定標準和決策紀錄在 [CLAUDE.md](CLAUDE.md)。
+
+## 授權
+
+[MIT](LICENSE)
