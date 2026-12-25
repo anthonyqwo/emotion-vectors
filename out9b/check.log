@@ -1,0 +1,8 @@
+模型 mlx-community/Qwen3.5-9B-MLX-4bit：32 層，使用第 16 層（從 1 數）
+alpha=+0.0  hook 觸發 1 次  logits 最大差 0.0000  60 token 輸出相同=True  通過
+alpha=-0.2  hook 觸發 1 次  logits 最大差 4.9141  60 token 輸出相同=False  通過
+alpha=+0.1  hook 觸發 1 次  logits 最大差 2.3301  60 token 輸出相同=False  通過
+alpha=+0.2  hook 觸發 1 次  logits 最大差 4.3887  60 token 輸出相同=False  通過
+alpha=+0.3  hook 觸發 1 次  logits 最大差 6.4824  60 token 輸出相同=False  通過
+移除 hook 後 logits 還原：True
+快速檢查：全部通過
