@@ -312,7 +312,7 @@ def cmd_stories(args):
         raise SystemExit(f"{path} 是用 {data['model']} 產生的，請換一個 --out")
     done = data["stories"]
     jobs = [(e, t, k) for k in range(args.per_topic) for t in TOPICS
-            for e in EMOTIONS + ([] if first else [NEUTRAL])]  # 中性文字三種抽法共用 stories.json 的
+            for e in {"third": EMOTIONS + [NEUTRAL], "first": EMOTIONS, "neutral": [NEUTRAL]}[args.style]]  # 中性文字三種抽法共用 stories.json 的
     todo = [j for j in jobs if "|".join(map(str, j)) not in done]
     print(f"共 {len(jobs)} 篇，已完成 {len(jobs) - len(todo)} 篇，待寫 {len(todo)} 篇")
     if not todo:
@@ -695,7 +695,8 @@ def main():
     p = sub.add_parser("stories", parents=[common])
     p.add_argument("--per-topic", type=int, default=1)
     p.add_argument("--batch", type=int, default=12)
-    p.add_argument("--style", choices=["third", "first"], default="third", help="first：第一人稱獨白")
+    p.add_argument("--style", choices=["third", "first", "neutral"], default="third",
+                   help="third：第三人稱故事加中性文字；first：第一人稱獨白；neutral：只寫中性文字")
     p.add_argument("--max-tries", type=int, default=15)
     p.set_defaults(f=cmd_stories)
     p = sub.add_parser("compare", parents=[common])

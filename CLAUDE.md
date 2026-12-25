@@ -22,7 +22,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | 2. 4B 產生文字 | 第三人稱故事 v3、第一人稱獨白各 90 篇，中性文字 15 篇 |
 | 3. 比較抽法、extract | 選中抽法 B，保留主題 17/18 |
 | 4. steer | 完成，見 `out/results.md` |
-| 5. 換 9B，輸出到 `out9b` | 未開始，模型未下載，**要先問過使用者** |
+| 5. 換 9B，輸出到 `out9b` | 進行中 |
 
 故事版本：
 - v1（`out/backup_v1`）：提示詞只要求情緒，沒要求寫起因。
@@ -71,7 +71,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
    - 抽法先經過下一節的比較選出，再用保留主題驗證一次。
 4. **steer**：h' = h + alpha × r × v，alpha 用 -0.2、0.1、0.2、0.3，加上 0 當基準和 10 個同長度的隨機向量，greedy decoding。
    - 判定標準見下一節。
-5. **9B**：4B 沒問題而且使用者同意後，用 9B 重做整個流程，包括故事和向量。
+5. **9B**：4B 沒問題而且使用者同意後，用 9B 重做整個流程，包括文字和向量（2026-12-25 使用者同意）。下列規則在跑 9B 之前寫下：
+   - 直接沿用抽法 B，不重跑 `compare`，也不重新挑選，這樣才能和 4B 公平比較。
+   - 提示詞、過濾、保留主題、提示、alpha、隨機向量數量和判定標準全部和 4B 相同。
+   - 文字由 9B 自己重寫，讀過後不改提示詞。驗證門檻不變，沒過就加到每個主題 3 篇。
+   - 和 4B 比較時只比各自「有沒有勝過隨機向量」，不直接比分數大小，因為兩邊的向量、r 和負責判斷的模型都不同。
 
 ### 三種抽法的比較規則（2026-12-25 使用者同意，在看到任何真實正確率之前寫下）
 
@@ -130,7 +134,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 .venv/bin/python emotion_steer.py extract --per-topic 3
 ```
 
-9B 的每個子指令都要帶這兩個參數：`--model mlx-community/Qwen3.5-9B-MLX-4bit --out out9b`。
+9B 的每個子指令都要帶 `--model mlx-community/Qwen3.5-9B-MLX-4bit --out out9b`，`extract` 另外加 `--method B`。抽法 B 只需要獨白和中性文字，所以文字用 `stories --style neutral` 和 `stories --style first` 產生。
 
 重建環境：
 
